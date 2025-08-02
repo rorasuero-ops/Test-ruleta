@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruleta de Países de Sudamérica</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+    #container {
+      position: relative;
+      display: inline-block;
+    }
+    #wheel {
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      border: 6px solid #333;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      /* create segments with conic gradient */
+      background: conic-gradient(
+        #f94144 0 30deg,
+        #f3722c 30deg 60deg,
+        #f8961e 60deg 90deg,
+        #f9844a 90deg 120deg,
+        #f9c74f 120deg 150deg,
+        #90be6d 150deg 180deg,
+        #43aa8b 180deg 210deg,
+        #577590 210deg 240deg,
+        #277da1 240deg 270deg,
+        #4d908e 270deg 300deg,
+        #577590 300deg 330deg,
+        #277da1 330deg 360deg
+      );
+      transition: transform 4s ease-out;
+    }
+    /* pointer */
+    #pointer {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-bottom: 25px solid #333;
+    }
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #277da1;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1b5e7a;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ruleta de Países de Sudamérica</h1>
+  <div id="container">
+    <div id="pointer"></div>
+    <div id="wheel"></div>
+  </div>
+  <button onclick="spinWheel()">Girar la ruleta</button>
+  <div id="result"></div>
+
+  <script>
+    // Lista de países de Sudamérica (11 principales y Guyana/Surinam)
+    const countries = [
+      'Argentina', 'Bolivia', 'Brasil', 'Chile', 'Colombia',
+      'Ecuador', 'Paraguay', 'Perú', 'Uruguay', 'Venezuela',
+      'Guyana', 'Surinam'
+    ];
+    const wheel = document.getElementById('wheel');
+    const resultDiv = document.getElementById('result');
+    let spinning = false;
+
+    function spinWheel() {
+      if (spinning) return; // Prevent multiple spins
+      spinning = true;
+      resultDiv.textContent = '';
+      // Calculate random index and rotation angle
+      const segments = countries.length;
+      const randomIndex = Math.floor(Math.random() * segments);
+      // spin at least 3 full turns plus the angle for the selected segment
+      const baseRotations = 3 * 360;
+      // Each segment covers 360/segments degrees; we add half segment to center the pointer
+      const segmentAngle = 360 / segments;
+      const finalAngle = randomIndex * segmentAngle + segmentAngle / 2;
+      const totalRotation = baseRotations + (360 - finalAngle);
+      wheel.style.transform = `rotate(${totalRotation}deg)`;
+      // After animation, display result
+      setTimeout(() => {
+        resultDiv.textContent = 'País seleccionado: ' + countries[randomIndex];
+        spinning = false;
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
